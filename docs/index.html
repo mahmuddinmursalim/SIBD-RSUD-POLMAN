@@ -1,0 +1,581 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIBD RSUD-POLMAN</title>
+  <meta name="description" content="Sistem Informasi Bank Darah RSUD Polewali Mandar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div id="page-login" class="page auth-page">
+    <div class="auth-bg">
+      <span class="blob blob-tl"></span>
+      <span class="blob blob-br"></span>
+    </div>
+    <div class="auth-wrap">
+      <div class="auth-card auth-card-login">
+        <div class="brand-panel">
+          <div class="brand-panel-decor decor-a"></div>
+          <div class="brand-panel-decor decor-b"></div>
+          <div class="brand-panel-watermark">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg>
+          </div>
+          <div class="brand-panel-inner">
+            <div class="brand-panel-top">
+              <div class="logo logo-on-dark">
+                <div class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg></div>
+                <div class="logo-text"><span class="logo-name">SIBD</span><span class="logo-sub">RSUD POLMAN</span></div>
+              </div>
+              <p class="brand-eyebrow">INSTALASI BANK DARAH</p>
+            </div>
+            <div class="brand-panel-mid">
+              <span class="brand-badge">SISTEM INFORMASI BANK DARAH</span>
+              <h1 class="brand-hero">Satu sistem untuk setiap tetes darah yang menyelamatkan.</h1>
+              <p class="brand-lead">Kelola stok, permintaan cito, dan data pendonor RSUD Polewali Mandar dalam satu dasbor yang cepat dan mudah dipantau.</p>
+              <div class="brand-features">
+                <div class="bf"><div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h3l2 7 4-14 2 7h4"/></svg></div><div><div class="bf-title">Stok darah real-time</div><div class="bf-desc">Pantau ketersediaan per golongan dan komponen.</div></div></div>
+                <div class="bf"><div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg></div><div><div class="bf-title">Permintaan cito 24 jam</div><div class="bf-desc">Ajukan dan tindak lanjuti permintaan mendesak.</div></div></div>
+                <div class="bf"><div class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="bf-title">Data pendonor terpadu</div><div class="bf-desc">Riwayat donor dan status kelayakan tersimpan rapi.</div></div></div>
+              </div>
+            </div>
+            <div class="brand-panel-foot">RSUD Polewali Mandar &bull; Sulawesi Barat</div>
+          </div>
+        </div>
+        <div class="auth-form-side">
+          <div class="compact-brand-bar">
+            <div class="logo logo-on-dark logo-sm">
+              <div class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg></div>
+              <div class="logo-text"><span class="logo-name">SIBD</span><span class="logo-sub">RSUD POLMAN</span></div>
+            </div>
+            <span class="compact-badge">v1.0 &bull; Web</span>
+          </div>
+          <div class="auth-form-pad">
+            <h2 class="auth-title">Masuk ke akun Anda</h2>
+            <p class="auth-sub">Masuk untuk mengelola stok, permintaan, dan data pendonor Bank Darah RSUD Polman.</p>
+            <div id="login-error" class="error-banner" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="eb-icon"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3M12 16h.01"/></svg>
+              <span id="login-error-text" class="eb-text"></span>
+              <button type="button" class="eb-close" id="login-error-close" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <form id="login-form" class="form" novalidate>
+              <div class="field">
+                <label class="label" for="login-email">Email <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+                  <input id="login-email" type="email" class="input" placeholder="nama@rsudpolman.go.id" autocomplete="username">
+                </div>
+                <div class="field-error" id="err-login-email"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="login-password">Kata sandi <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg></span>
+                  <input id="login-password" type="password" class="input" placeholder="Masukkan kata sandi" autocomplete="current-password">
+                  <button type="button" class="input-suffix" id="toggle-login-pass" aria-label="Tampilkan kata sandi">
+                    <svg class="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M17.94 17.94A10.94 10.94 0 0112 20C5 20 1 12 1 12a21.86 21.86 0 015.06-6.06M9.9 4.24A10.54 10.54 0 0112 4c7 0 11 8 11 8a21.83 21.83 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>
+                  </button>
+                </div>
+                <div class="field-error" id="err-login-password"></div>
+              </div>
+              <div class="form-row between">
+                <label class="check-label"><input type="checkbox" id="login-remember" class="checkbox" checked><span>Ingat saya</span></label>
+                <button type="button" class="link-btn" id="btn-forgot">Lupa kata sandi?</button>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-login">
+                <span class="btn-label">Masuk</span>
+                <svg class="btn-ico-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                <span class="btn-spinner" style="display:none"></span>
+              </button>
+            </form>
+            <div class="or-divider"><span>atau</span></div>
+            <div class="demo-card">
+              <div class="demo-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="demo-key"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span>AKUN DEMO</span></div>
+              <div class="demo-cred"><span class="demo-email">admin@rsudpolman.go.id</span><span class="demo-sep">&middot;</span><span>admin123</span></div>
+              <div class="demo-cred muted"><span class="demo-email">petugas@rsudpolman.go.id</span><span class="demo-sep">&middot;</span><span>petugas123</span></div>
+              <div class="demo-cred muted"><span class="demo-email">pasien@rsudpolman.go.id</span><span class="demo-sep">&middot;</span><span>pasien123</span></div>
+              <div class="demo-action"><button type="button" class="link-btn" id="btn-fill-demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>Isi otomatis</button></div>
+            </div>
+            <p class="auth-switch">Belum punya akun? <button type="button" class="link-btn" id="btn-to-register">Daftar sekarang</button></p>
+            <p class="auth-note">Dengan masuk, Anda menyetujui ketentuan penggunaan SIBD RSUD-POLMAN. Data pada aplikasi ini adalah data demo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- REGISTER PAGE -->
+  <div id="page-register" class="page auth-page" style="display:none">
+    <div class="auth-bg">
+      <span class="blob blob-tr"></span>
+      <span class="blob blob-bl"></span>
+    </div>
+    <div class="auth-wrap">
+      <div class="auth-card auth-card-register">
+        <div class="reg-header">
+          <button type="button" class="back-btn" id="btn-reg-back" aria-label="Kembali">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="logo logo-on-dark logo-sm">
+            <div class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg></div>
+            <div class="logo-text"><span class="logo-name">SIBD</span><span class="logo-sub">RSUD POLMAN</span></div>
+          </div>
+          <span class="reg-header-label">Pendaftaran akun</span>
+        </div>
+        <div class="reg-body">
+          <h2 class="auth-title">Buat akun SIBD</h2>
+          <p class="auth-sub">Daftarkan akun petugas untuk mengakses sistem informasi Bank Darah RSUD Polman.</p>
+          <div id="reg-error" class="error-banner" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="eb-icon"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3M12 16h.01"/></svg>
+            <span id="reg-error-text" class="eb-text"></span>
+            <button type="button" class="eb-close" id="reg-error-close" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <form id="register-form" class="form" novalidate>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label class="label" for="reg-name">Nama lengkap <span class="req">*</span></label>
+                <div class="input-wrap"><span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <input id="reg-name" type="text" class="input" placeholder="Contoh: Siti Rahmawati"></div>
+                <div class="field-error" id="err-reg-name"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-email">Email <span class="req">*</span></label>
+                <div class="input-wrap"><span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+                  <input id="reg-email" type="email" class="input" placeholder="nama@rsudpolman.go.id"></div>
+                <div class="field-error" id="err-reg-email"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-phone">Nomor HP <span class="req">*</span></label>
+                <div class="input-wrap"><span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.15 10.81 19.79 19.79 0 01.1 2.14 2 2 0 012.09 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.09 8a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.92z"/></svg></span>
+                  <input id="reg-phone" type="tel" class="input" placeholder="08xx xxxx xxxx"></div>
+                <div class="field-error" id="err-reg-phone"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-role">Daftar sebagai <span class="req">*</span></label>
+                <div class="select-wrap"><select id="reg-role" class="input select">
+                  <option value="Pasien" selected>Pasien</option>
+                  <option value="Petugas">Petugas</option>
+                </select></div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-unit">Unit kerja <span class="req">*</span></label>
+                <div class="select-wrap"><select id="reg-unit" class="input select">
+                  <option>Instalasi Bank Darah</option>
+                  <option>Laboratorium</option>
+                  <option>IGD</option>
+                  <option>Rawat Inap</option>
+                  <option>Rawat Jalan</option>
+                  <option>Administrasi</option>
+                  <option>Umum</option>
+                  <option>Lainnya</option>
+                </select></div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-password">Kata sandi <span class="req">*</span></label>
+                <div class="input-wrap"><span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg></span>
+                  <input id="reg-password" type="password" class="input" placeholder="Minimal 6 karakter">
+                  <button type="button" class="input-suffix" id="toggle-reg-pass" aria-label="Tampilkan"><svg class="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M17.94 17.94A10.94 10.94 0 0112 20C5 20 1 12 1 12a21.86 21.86 0 015.06-6.06M9.9 4.24A10.54 10.54 0 0112 4c7 0 11 8 11 8a21.83 21.83 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg></button></div>
+                <div class="field-error" id="err-reg-password"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-confirm">Konfirmasi kata sandi <span class="req">*</span></label>
+                <div class="input-wrap"><span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0"/><path d="M7 12l3 3 7-7"/></svg></span>
+                  <input id="reg-confirm" type="password" class="input" placeholder="Ulangi kata sandi">
+                  <button type="button" class="input-suffix" id="toggle-reg-confirm" aria-label="Tampilkan"><svg class="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M17.94 17.94A10.94 10.94 0 0112 20C5 20 1 12 1 12a21.86 21.86 0 015.06-6.06M9.9 4.24A10.54 10.54 0 0112 4c7 0 11 8 11 8a21.83 21.83 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg></button></div>
+                <div class="field-error" id="err-reg-confirm"></div>
+              </div>
+            </div>
+            <div class="terms-row">
+              <label class="check-label align-top"><input type="checkbox" id="reg-terms" class="checkbox"><span>Saya menyetujui ketentuan penggunaan dan kebijakan privasi <strong class="text-primary">SIBD RSUD-POLMAN</strong>.</span></label>
+              <div class="field-error" id="err-reg-terms" style="padding-left:31px"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-register">
+              <span class="btn-label">Daftar sekarang</span>
+              <svg class="btn-ico-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="btn-spinner" style="display:none"></span>
+            </button>
+            <p class="auth-switch">Sudah punya akun? <button type="button" class="link-btn" id="btn-to-login">Masuk di sini</button></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- APP SHELL -->
+  <div id="page-app" class="app-shell" style="display:none">
+    <header class="topbar">
+      <div class="topbar-inner maxw">
+        <button class="brand-link" id="brand-home" aria-label="Ke Dashboard">
+          <div class="logo">
+            <div class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg></div>
+            <div class="logo-text"><span class="logo-name">SIBD</span><span class="logo-sub">RSUD POLMAN</span></div>
+          </div>
+        </button>
+        <nav class="main-nav" id="main-nav">
+          <button class="nav-link active" data-page="dashboard">Dashboard</button>
+          <button class="nav-link" data-page="stock">Stok Darah</button>
+          <button class="nav-link" data-page="donors">Pendonor</button>
+          <button class="nav-link" data-page="requests">Permintaan</button>
+        </nav>
+        <div class="topbar-right">
+          <div class="nav-search" id="nav-search-wrap">
+            <div class="nav-search-field">
+              <svg class="nav-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="global-search-input" type="text" class="nav-search-input" placeholder="Cari stok, pendonor, permintaan…">
+              <button type="button" class="nav-search-clear" id="global-search-clear" aria-label="Bersihkan" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <div class="search-popover" id="search-popover" style="display:none">
+              <div class="sp-head"><span class="sp-title">HASIL TERATAS</span><span class="sp-count" id="sp-count"></span></div>
+              <div id="sp-results"></div>
+              <button type="button" class="sp-footer" id="sp-see-all">
+                <span class="sp-footer-label">Lihat semua hasil</span>
+                <span class="sp-footer-hint">Tekan Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:13px;height:13px;vertical-align:-2px"><path d="M9 10l-4 4 4 4"/><path d="M20 4v7a4 4 0 01-4 4H5"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <button class="icon-btn nav-icon-btn mobile-only" id="btn-mobile-search" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+          <button class="icon-btn nav-icon-btn notif-btn" id="btn-notif" aria-label="Notifikasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 7-3 7h18s-3 0-3-7M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-dot" id="notif-dot"></span>
+          </button>
+          <div class="profile-menu-wrap">
+            <button class="profile-trigger" id="profile-trigger" aria-haspopup="true" aria-expanded="false">
+              <div class="avatar" id="nav-avatar"><span id="nav-avatar-initials">P</span></div>
+              <div class="profile-trigger-text">
+                <span class="profile-trigger-name" id="nav-user-name">Petugas</span>
+                <span class="profile-trigger-role" id="nav-user-role">Petugas</span>
+              </div>
+              <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu" id="profile-dropdown" style="display:none">
+              <div class="dd-user">
+                <div class="avatar avatar-lg" id="dd-avatar"><span id="dd-avatar-initials">P</span></div>
+                <div class="dd-user-meta">
+                  <div class="dd-user-name" id="dd-user-name">Pengguna</div>
+                  <div class="dd-user-email" id="dd-user-email">-</div>
+                </div>
+              </div>
+              <div class="dd-divider"></div>
+              <button class="dd-item" id="dd-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profil Saya</span></button>
+              <button class="dd-item danger" id="dd-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Keluar</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="maxw page-pad" id="main-content">
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" class="view">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title" id="dash-greeting">Halo, Petugas</h1>
+              <div class="page-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="dash-date"></span></div>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-outline" id="dash-go-stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-ico-l"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg><span>Lihat Stok</span></button>
+              <button class="btn btn-primary" id="dash-go-request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-ico-l"><path d="M12 5v14M5 12h14"/></svg><span>Buat Permintaan</span></button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="dash-stats"></div>
+
+          <div class="hero-carousel" id="hero-carousel">
+            <div class="hero-slides" id="hero-slides"></div>
+            <div class="hero-controls">
+              <div class="hero-dots" id="hero-dots"></div>
+              <div class="hero-right-controls">
+                <span class="hero-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:13px;height:13px"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Diperbarui otomatis</span>
+                <button class="hero-arrow" id="hero-prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                <button class="hero-arrow" id="hero-next" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-two-col">
+            <div class="card card-pad" id="dash-stock-card">
+              <div class="section-head">
+                <div><h2 class="section-title">Stok Darah</h2><p class="section-sub">Ringkasan kantong per golongan</p></div>
+                <button class="link-btn" id="dash-stock-link">Kelola <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:14px;height:14px;vertical-align:-2px"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+              </div>
+              <div class="component-legend">
+                <span class="cl"><i class="dot dot-red"></i>PRC</span>
+                <span class="cl"><i class="dot dot-amber"></i>WB</span>
+                <span class="cl"><i class="dot dot-blue"></i>TC</span>
+                <span class="cl"><i class="dot dot-green"></i>FFP</span>
+              </div>
+              <div class="stock-tiles" id="dash-stock-tiles"></div>
+            </div>
+            <div class="card card-pad" id="dash-requests-card">
+              <div class="section-head">
+                <div><h2 class="section-title">Permintaan Terbaru</h2><p class="section-sub" id="dash-req-sub"></p></div>
+                <button class="link-btn" id="dash-req-link">Lihat semua</button>
+              </div>
+              <div class="list-rows" id="dash-requests-list"></div>
+            </div>
+          </div>
+
+          <div class="dash-two-col equal">
+            <div class="card card-pad">
+              <div class="section-head">
+                <div><h2 class="section-title">Pendonor Siap Donor</h2><p class="section-sub" id="dash-donor-sub"></p></div>
+                <button class="link-btn" id="dash-donor-link">Lihat semua</button>
+              </div>
+              <div class="list-rows" id="dash-donors-list"></div>
+            </div>
+            <div class="card card-pad">
+              <div class="section-head">
+                <div><h2 class="section-title">Informasi &amp; Pengumuman</h2><p class="section-sub">Kabar terbaru dari Bank Darah</p></div>
+              </div>
+              <div class="list-rows" id="dash-info-list"></div>
+            </div>
+          </div>
+        </section>
+        <!-- STOCK -->
+        <section id="view-stock" class="view" style="display:none">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Stok Darah</h1>
+              <p class="page-sub">Pantau ketersediaan kantong darah per golongan dan komponen. Status diperbarui otomatis.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="btn-open-stock-update"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-ico-l"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Perbarui Stok</span></button>
+            </div>
+          </div>
+          <div class="mini-stats" id="stock-summary"></div>
+          <div class="filters-row">
+            <div class="search-input-wrap"><svg class="si-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="stock-search" type="text" class="input search-input" placeholder="Cari golongan atau status…"><button class="si-clear" id="stock-search-clear" style="display:none" aria-label="Bersihkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="pill-group" id="stock-pills">
+              <button class="pill active" data-filter="all">Semua <span class="pill-count" id="stock-count-all">0</span></button>
+              <button class="pill" data-filter="aman">Aman <span class="pill-count" id="stock-count-aman">0</span></button>
+              <button class="pill" data-filter="menipis">Menipis <span class="pill-count" id="stock-count-menipis">0</span></button>
+              <button class="pill" data-filter="kritis">Kritis <span class="pill-count" id="stock-count-kritis">0</span></button>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span class="cl"><i class="dot dot-red"></i><b>PRC</b></span>
+            <span class="cl"><i class="dot dot-amber"></i><b>WB</b></span>
+            <span class="cl"><i class="dot dot-blue"></i><b>TC</b></span>
+            <span class="cl"><i class="dot dot-green"></i><b>FFP</b></span>
+            <span class="legend-text">PRC: Packed Red Cells</span>
+            <span class="legend-text">WB: Whole Blood</span>
+            <span class="legend-text">TC: Thrombocyte</span>
+            <span class="legend-text">FFP: Fresh Frozen Plasma</span>
+          </div>
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table" style="min-width:900px">
+                <thead><tr>
+                  <th style="width:18%">GOLONGAN</th>
+                  <th class="ar" style="width:8%">PRC</th>
+                  <th class="ar" style="width:8%">WB</th>
+                  <th class="ar" style="width:8%">TC</th>
+                  <th class="ar" style="width:8%">FFP</th>
+                  <th class="ar" style="width:10%">TOTAL</th>
+                  <th style="width:18%">STATUS</th>
+                  <th class="ar" style="width:10%">AKSI</th>
+                </tr></thead>
+                <tbody id="stock-tbody"></tbody>
+              </table>
+            </div>
+            <div id="stock-empty" class="empty-state" style="display:none">
+              <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6"/></svg></div>
+              <div class="empty-title">Stok tidak ditemukan</div>
+              <div class="empty-msg">Tidak ada data stok yang cocok dengan pencarian atau filter Anda.</div>
+            </div>
+          </div>
+          <p class="table-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:13px;height:13px;vertical-align:-2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5M12 16h.01"/></svg><span>Ambang status: Kritis di bawah 10 kantong, Menipis di bawah 25 kantong, Aman 25 kantong atau lebih. Target ideal 40 kantong per golongan.</span></p>
+        </section>
+
+        <!-- DONORS -->
+        <section id="view-donors" class="view" style="display:none">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Pendonor</h1>
+              <p class="page-sub">Kelola data pendonor, riwayat donor, dan status kelayakan donor (masa tunggu 60 hari).</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="btn-open-add-donor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-ico-l"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg><span>Tambah Pendonor</span></button>
+            </div>
+          </div>
+          <div class="mini-stats three" id="donor-summary"></div>
+          <div class="filters-row">
+            <div class="search-input-wrap"><svg class="si-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="donor-search" type="text" class="input search-input" placeholder="Cari nama, NIK, kota, atau golongan…"><button class="si-clear" id="donor-search-clear" style="display:none" aria-label="Bersihkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="pill-group" id="donor-pills">
+              <button class="pill active" data-filter="all">Semua <span class="pill-count" id="donor-count-all">0</span></button>
+              <button class="pill" data-filter="eligible">Siap donor <span class="pill-count" id="donor-count-eligible">0</span></button>
+              <button class="pill" data-filter="not">Belum siap <span class="pill-count" id="donor-count-not">0</span></button>
+            </div>
+            <div class="select-wrap filter-select"><select id="donor-blood-filter" class="input select">
+              <option value="all">Semua golongan</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select></div>
+          </div>
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table" style="min-width:1000px">
+                <thead><tr>
+                  <th style="width:24%">PENDONOR</th>
+                  <th style="width:9%">GOLONGAN</th>
+                  <th style="width:15%">NOMOR HP</th>
+                  <th style="width:14%">DONOR TERAKHIR</th>
+                  <th class="ar" style="width:8%">TOTAL</th>
+                  <th style="width:14%">STATUS</th>
+                  <th class="ar" style="width:8%">AKSI</th>
+                </tr></thead>
+                <tbody id="donor-tbody"></tbody>
+              </table>
+            </div>
+            <div id="donor-empty" class="empty-state" style="display:none">
+              <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <div class="empty-title">Pendonor tidak ditemukan</div>
+              <div class="empty-msg">Tidak ada pendonor yang cocok dengan pencarian atau filter Anda.</div>
+            </div>
+          </div>
+        </section>
+        <!-- REQUESTS -->
+        <section id="view-requests" class="view" style="display:none">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Permintaan Darah</h1>
+              <p class="page-sub">Kelola permintaan darah dari ruang perawatan, mulai dari pengajuan hingga kantong darah terpenuhi.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" id="btn-open-create-request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-ico-l"><path d="M12 5v14M5 12h14"/></svg><span>Buat Permintaan</span></button>
+            </div>
+          </div>
+          <div class="mini-stats" id="request-summary"></div>
+          <div class="filters-row">
+            <div class="search-input-wrap"><svg class="si-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="request-search" type="text" class="input search-input" placeholder="Cari kode, pasien, ruang, atau status…"><button class="si-clear" id="request-search-clear" style="display:none" aria-label="Bersihkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="pill-group" id="request-pills">
+              <button class="pill active" data-filter="all">Semua <span class="pill-count" id="req-count-all">0</span></button>
+              <button class="pill" data-filter="Menunggu">Menunggu <span class="pill-count" id="req-count-menunggu">0</span></button>
+              <button class="pill" data-filter="Diproses">Diproses <span class="pill-count" id="req-count-diproses">0</span></button>
+              <button class="pill" data-filter="Terpenuhi">Terpenuhi <span class="pill-count" id="req-count-terpenuhi">0</span></button>
+              <button class="pill" data-filter="Ditolak">Ditolak <span class="pill-count" id="req-count-ditolak">0</span></button>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table" style="min-width:1180px">
+                <thead><tr>
+                  <th style="width:18%">PERMINTAAN</th>
+                  <th style="width:12%">RUANG</th>
+                  <th style="width:8%">GOLONGAN</th>
+                  <th style="width:12%">KOMPONEN</th>
+                  <th style="width:10%">PRIORITAS</th>
+                  <th style="width:12%">DIAJUKAN</th>
+                  <th style="width:10%">STATUS</th>
+                  <th class="ar" style="width:14%">AKSI</th>
+                </tr></thead>
+                <tbody id="request-tbody"></tbody>
+              </table>
+            </div>
+            <div id="request-empty" class="empty-state" style="display:none">
+              <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+              <div class="empty-title">Permintaan tidak ditemukan</div>
+              <div class="empty-msg">Tidak ada permintaan yang cocok dengan pencarian atau filter status Anda.</div>
+              <button class="btn btn-primary btn-sm" id="btn-empty-create-request" style="margin-top:14px">Buat Permintaan</button>
+            </div>
+          </div>
+          <p class="table-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:13px;height:13px;vertical-align:-2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5M12 16h.01"/></svg><span>Menandai permintaan sebagai terpenuhi akan mengurangi stok komponen dan golongan darah terkait secara otomatis.</span></p>
+        </section>
+
+        <!-- SEARCH -->
+        <section id="view-search" class="view" style="display:none">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Pencarian</h1>
+              <p class="page-sub">Cari stok darah, pendonor, permintaan, dan informasi di seluruh data SIBD dalam satu tempat.</p>
+            </div>
+          </div>
+          <div class="card card-pad search-hero-card">
+            <div class="search-big-wrap">
+              <svg class="search-big-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="page-search-input" type="text" class="search-big-input" placeholder="Cari golongan darah, nama pendonor, kode permintaan, atau informasi…">
+              <button type="button" class="search-big-clear" id="page-search-clear" style="display:none" aria-label="Bersihkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <div class="quick-queries">
+              <span class="qq-label">Coba:</span>
+              <button class="qq-chip" data-q="O+"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>O+</button>
+              <button class="qq-chip" data-q="Ahmad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>Ahmad</button>
+              <button class="qq-chip" data-q="cito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>cito</button>
+              <button class="qq-chip" data-q="kritis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>kritis</button>
+              <button class="qq-chip" data-q="pendonor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>pendonor</button>
+              <button class="qq-chip" data-q="REQ-2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M7 7h10v10"/></svg>REQ-2026</button>
+            </div>
+          </div>
+          <div class="filters-row" id="search-cat-pills">
+            <button class="pill active" data-cat="all">Semua <span class="pill-count" id="sc-all"></span></button>
+            <button class="pill" data-cat="stok">Stok Darah <span class="pill-count" id="sc-stok"></span></button>
+            <button class="pill" data-cat="pendonor">Pendonor <span class="pill-count" id="sc-pendonor"></span></button>
+            <button class="pill" data-cat="permintaan">Permintaan <span class="pill-count" id="sc-permintaan"></span></button>
+            <button class="pill" data-cat="informasi">Informasi <span class="pill-count" id="sc-informasi"></span></button>
+          </div>
+          <div id="search-results-area">
+            <div class="card" id="search-empty-state">
+              <div class="empty-state">
+                <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+                <div class="empty-title">Mulai pencarian Anda</div>
+                <div class="empty-msg">Ketik kata kunci pada kolom di atas. Hasil dari kategori stok darah, pendonor, permintaan, dan informasi akan muncul secara langsung.</div>
+              </div>
+            </div>
+            <div id="search-results"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <div class="maxw footer-inner">
+          <div class="footer-left">
+            <div class="logo logo-sm">
+              <div class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg></div>
+              <div class="logo-text"><span class="logo-name">SIBD</span><span class="logo-sub">RSUD POLMAN</span></div>
+            </div>
+            <span class="footer-sep"></span>
+            <span class="footer-tagline">Sistem Informasi Bank Darah RSUD Polewali Mandar</span>
+          </div>
+          <div class="footer-right">&copy; 2026 SIBD RSUD-POLMAN &bull; Data demo</div>
+        </div>
+      </footer>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="bn-item active" data-page="dashboard"><span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="bn-label">Dashboard</span></button>
+      <button class="bn-item" data-page="stock"><span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0L12 2.69z"/></svg></span><span class="bn-label">Stok Darah</span></button>
+      <button class="bn-item" data-page="donors"><span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span><span class="bn-label">Pendonor</span></button>
+      <button class="bn-item" data-page="requests"><span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><span class="bn-label">Permintaan</span></button>
+      <button class="bn-item" data-page="search"><span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span class="bn-label">Pencarian</span></button>
+    </nav>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-root" class="modal-root" style="display:none" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div id="modal-icon" class="modal-icon" style="display:none"></div>
+          <div>
+            <div id="modal-eyebrow" class="modal-eyebrow" style="display:none"></div>
+            <h2 id="modal-title" class="modal-title"></h2>
+            <div id="modal-subtitle" class="modal-subtitle" style="display:none"></div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
